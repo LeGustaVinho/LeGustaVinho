@@ -1,0 +1,26 @@
+<img src="assets/banner.png" width="100%" alt="Gustavo Oliveira — Senior Game Engineer">
+
+I’ve spent **15+ years shipping Unity games**, focusing on mobile performance and gameplay systems.
+
+`Unity` `C#` `.NET` `Rust` `TypeScript` `Python`
+
+## <img src="assets/tools.svg" width="22" height="22" alt=""> Unity & developer tools
+
+- **[Legendary Tools](https://github.com/LeGustaVinho/legendary-tools-common)** — Reusable Unity systems for state machines, async loading, and editor tools.
+- **[Unity UI Studio](https://github.com/LeGustaVinho/unity-ui-studio)** — A visual editor that turns UI prototypes into playable Unity scenes and prefabs.
+- **[Nodex](https://github.com/LeGustaVinho/nodex)** — Interactive graphs that show how code runs across functions and branches.
+- **[R#](https://github.com/LeGustaVinho/rust-sharp)** — A language that pairs C# syntax with Rust’s ownership model.
+- **[CodeGraph](https://github.com/LeGustaVinho/code-graph)** — An MCP server that maps code dependencies for AI assistants.
+- **[AI Usage Tracker](https://github.com/LeGustaVinho/ai-usage-tracker)** — A desktop overlay for tracking AI quotas and reset times.
+
+## <img src="assets/apps.svg" width="22" height="22" alt=""> Desktop & web apps
+
+- **[Regimagen](https://github.com/LeGustaVinho/regimagen)** — An image editor that rebuilds high-resolution images one tile at a time.
+- **[Trama for Obsidian](https://github.com/LeGustaVinho/trama-obsidian)** — Kanban boards and task tables stored in your Obsidian vault.
+- **[Nubank Personal Finance](https://github.com/LeGustaVinho/nubank-personal-finance)** — Local spending analysis from bank and credit card statements.
+- **[MidiaViewer](https://github.com/LeGustaVinho/MidiaViewer)** — A Windows media library with local streaming to Android.
+- **[Universal Video Downloader](https://github.com/LeGustaVinho/UniversalVideoDownloader)** — A Chrome extension that saves videos and merges audio tracks locally.
+
+---
+
+Brazil · [LinkedIn](https://www.linkedin.com/in/legustavinho/) · [All repositories](https://github.com/LeGustaVinho?tab=repositories)
