@@ -14,7 +14,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install scc 4.1.0
@@ -25,9 +25,10 @@ jobs:
           tar -xzf scc.tar.gz scc
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
-      - name: Measure public repositories and render both card sizes
+      - name: Aggregate project activity and render both card sizes
         env:
           GH_TOKEN: ${{ github.token }}
+          PROFILE_PRIVATE_SOURCES: ${{ secrets.PROFILE_PRIVATE_SOURCES }}
           GIT_LFS_SKIP_SMUDGE: 1
           GIT_TERMINAL_PROMPT: 0
         run: python3 .github/activity.py
@@ -41,5 +42,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh public project activity"
+          git commit -m "Refresh project activity"
           git push origin HEAD:main

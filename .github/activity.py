@@ -3,8 +3,11 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import escape
+import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 import time
@@ -15,6 +18,9 @@ EXCLUDED = {OWNER.casefold(), "voronoi"}  # Profile and repackaged SharpVoronoiL
 LOCAL = timezone(timedelta(hours=-3))
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 DAYS = 30
+EXTENSIONS = "cs,rs,py,js,ts,tsx,jsx,kt,mjs,sql,css,scss,ps1,java,swift,cpp,h,hpp,sh,go,fs,bat,cmd,html,xaml"
+EXCLUDE_DIRS = ".git,Plugins,Builds,fixtures,ModularGameUIKit,bindings,generated,vendor,docs,third_party"
+SKIP_CHECKOUT = EXCLUDE_DIRS + ",node_modules,plugins,.obsidian,bin,obj,dist,.venv,site-packages,target"
 
 
 def api(path):
@@ -49,17 +55,76 @@ def measure(name, root):
     return commits
 
 
+def private_history(repo, emails):
+    # Deploy keys grant Git access only. Match the author's address against
+    # digests verified against the owner's GitHub-attributed commits.
+    log = subprocess.check_output(
+        ["git", "log", "--format=%H%x00%at%x00%ae", "HEAD"],
+        cwd=repo, stderr=subprocess.DEVNULL, timeout=120,
+    )
+    commits = {}
+    for line in log.splitlines():
+        oid, stamp, address = line.split(b"\0", 2)
+        if hashlib.sha256(address.strip().lower()).hexdigest() in emails:
+            commits[oid.decode("ascii")] = datetime.fromtimestamp(int(stamp), LOCAL).date()
+    return commits
+
+
+def checkout_source(repo, url, env):
+    # Fetch history and trees, then only materialize source files at HEAD.
+    # Skip large media, build outputs and vendored dependencies.
+    patterns = [f"*.{ext}" for ext in EXTENSIONS.split(",")]
+    patterns.extend(f"!**/{folder}/" for folder in SKIP_CHECKOUT.split(","))
+    options = dict(env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   check=True, timeout=420)
+    subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout",
+                    "--no-tags", "--single-branch", url, repo], **options)
+    subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                   input=("\n".join(patterns) + "\n").encode(), cwd=repo, **options)
+    subprocess.run(["git", "checkout", "--quiet", "HEAD"], cwd=repo, **options)
+
+
+def measure_private(config, root, commits):
+    # Keep paths, identities and Git diagnostics out of public Actions logs.
+    sources = config["sources"]
+    emails = set(config["emails"])
+    if not sources or not emails or len({s["name"] for s in sources}) != len(sources):
+        raise ValueError("Invalid private configuration")
+    with TemporaryDirectory() as tmp:
+        hosts = Path(tmp) / "known_hosts"
+        hosts.write_text("github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n")
+        for i, source in enumerate(sources):
+            name = source["name"]
+            if not re.fullmatch(r"[\w.-]+", name, re.ASCII):
+                raise ValueError("Invalid repository")
+            key = Path(tmp) / "deploy"
+            key.write_text(source["key"], encoding="ascii", newline="\n")
+            key.chmod(0o600)
+            env = os.environ.copy()
+            env.pop("GH_TOKEN", None)
+            env["GIT_SSH_COMMAND"] = (
+                "ssh -F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes "
+                "-o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 "
+                f"-o UserKnownHostsFile={hosts} -i {key}"
+            )
+            repo = root / f"private-{i}"
+            checkout_source(repo, f"git@github.com:{OWNER}/{name}.git", env)
+            key.unlink()
+            commits.update(private_history(repo, emails))
+    return len(sources)
+
+
 def languages(root):
     # One scan deduplicates files across projects. Include tests, skip fixtures,
     # generated bindings, bundled Unity packages and third-party JS libraries.
     output = subprocess.check_output([
         "scc", "-f", "json", "--no-min-gen", "--no-duplicates",
-        "-i", "cs,rs,py,js,ts,tsx,jsx,kt,mjs,sql,css,scss,ps1,java,swift,cpp,h,hpp,sh,go,fs,bat,cmd,html,xaml",
+        "-i", EXTENSIONS,
         "--count-as", "ts:TypeScript",
-        "--exclude-dir", ".git,Plugins,Builds,fixtures,ModularGameUIKit,bindings,generated,vendor,docs,third_party",
+        "--exclude-dir", EXCLUDE_DIRS,
         "-M", r"gradlew\.bat|cytoscape|cose-base\.js|layout-base\.js|Revisao-UI-UX|\.g\.cs$",
         root,
-    ], timeout=180)
+    ], timeout=180, stderr=subprocess.DEVNULL)
     return Counter({lang["Name"]: lang["Code"] for lang in json.loads(output) if lang["Code"]})
 
 
@@ -74,7 +139,7 @@ def render(projects, commits, counts, today, mobile=False):
         (f"{len(set(recent))}/{DAYS}", "Days with commits"),
     ]
     summary = (
-        f"{projects} public projects through {today}: {total:,} lines of code, "
+        f"{projects} public and private projects through {today}: {total:,} lines of code, "
         f"{len(commits):,} total commits. Last {DAYS} days: {len(recent):,} commits "
         f"on {len(set(recent))} distinct days, averaging {len(recent) / DAYS:.2f} per day."
     )
@@ -94,7 +159,7 @@ def render(projects, commits, counts, today, mobile=False):
                    f'font-weight="{weight}" letter-spacing="{spacing}">{content}</text>')
 
     groups = [
-        (f"{projects} PUBLIC PROJECTS", "#ffb78e", "M5 4 1 8l4 4m6-8 4 4-4 4m-2-10L7 14"),
+        (f"{projects} PROJECTS · PUBLIC + PRIVATE", "#ffb78e", "M5 4 1 8l4 4m6-8 4 4-4 4m-2-10L7 14"),
         (f"LAST {DAYS} DAYS", "#c7abff", "M1 8h3l2-6 4 12 2-6h3"),
     ]
     for index, (label, color, icon) in enumerate(groups):
@@ -135,6 +200,7 @@ def render(projects, commits, counts, today, mobile=False):
 
 
 def main():
+    private_config = os.environ.pop("PROFILE_PRIVATE_SOURCES", "")
     today = datetime.now(LOCAL).date()
     names = sorted(
         repo["name"] for repo in api(f"users/{OWNER}/repos?type=owner&per_page=100")
@@ -148,11 +214,15 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             for history in pool.map(lambda name: measure(name, root), names):
                 commits.update(history)
-        counts = languages(root)
+        try:
+            private_count = measure_private(json.loads(private_config), root, commits)
+            counts = languages(root)
+        except Exception:
+            raise SystemExit("Could not complete the private scan. Previous cards retained.") from None
     if not commits or not counts:
         raise RuntimeError("Empty activity data. Keeping the previous cards.")
     for mobile in (False, True):
-        document = render(len(names), commits, counts, today, mobile)
+        document = render(len(names) + private_count, commits, counts, today, mobile)
         path = ASSETS / ("activity-mobile.svg" if mobile else "activity.svg")
         path.write_text(document, encoding="utf-8", newline="\n")
     print(ElementTree.fromstring(document)[0].text)

@@ -6,7 +6,7 @@ I’ve spent **15+ years shipping Unity games**, focusing on mobile performance 
 
 <picture>
   <source media="(max-width: 680px)" srcset="assets/activity-mobile.svg">
-  <img src="assets/activity.svg" width="100%" alt="Public projects, lines of code, total commits, language distribution, and the daily commit average and days with commits over the last 30 days">
+  <img src="assets/activity.svg" width="100%" alt="Public and private projects, lines of code, total commits, language distribution, and the daily commit average and days with commits over the last 30 days">
 </picture>
 
 ## <img src="assets/tools.svg" width="22" height="22" alt=""> Unity & developer tools
