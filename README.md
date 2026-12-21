@@ -4,6 +4,11 @@ I’ve spent **15+ years shipping Unity games**, focusing on mobile performance 
 
 `Unity` `C#` `.NET` `Rust` `TypeScript` `Python`
 
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/activity-mobile.svg">
+  <img src="assets/activity.svg" width="100%" alt="Public projects, lines of code, total commits, daily commit average and active days over the last year, and language distribution">
+</picture>
+
 ## <img src="assets/tools.svg" width="22" height="22" alt=""> Unity & developer tools
 
 - **[Legendary Tools](https://github.com/LeGustaVinho/legendary-tools-common)** — Reusable Unity systems for state machines, async loading, and editor tools.
