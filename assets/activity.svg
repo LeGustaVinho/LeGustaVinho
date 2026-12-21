@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="880" height="180" viewBox="0 0 880 180" font-family="Segoe UI,Arial,sans-serif">
-<title>20 public and private projects through 2026-12-21: 1,690,115 lines of code, 4,016 total commits. Last 30 days: 1,773 commits on 30 distinct days, averaging 59.10 per day.</title>
+<title>20 public and private projects through 2026-12-21: 1,468,004 lines of code, 4,016 total commits. Last 30 days: 1,773 commits on 30 distinct days, averaging 59.10 per day.</title>
 <defs><linearGradient id="night" x2="1" y2=".35"><stop stop-color="#11172b"/><stop offset=".72" stop-color="#171a34"/><stop offset="1" stop-color="#211d3d"/></linearGradient></defs>
 <rect x=".5" y=".5" width="879" height="179" rx="10" fill="url(#night)" stroke="#353854"/>
 <path transform="translate(26 16)" stroke="#ffb78e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M5 4 1 8l4 4m6-8 4 4-4 4m-2-10L7 14"/>
 <text x="50" y="29" fill="#ffb78e" font-size="12" font-weight="700" letter-spacing="1.4">20 PROJECTS · PUBLIC + PRIVATE</text>
-<text x="26" y="70" fill="#fff8f2" font-size="34" font-weight="650" letter-spacing="-0.9">1,690,115</text>
+<text x="26" y="70" fill="#fff8f2" font-size="34" font-weight="650" letter-spacing="-0.9">1,468,004</text>
 <text x="26" y="93" fill="#c6cde0" font-size="15" font-weight="400" letter-spacing="0">Lines of code</text>
 <text x="238" y="70" fill="#fff8f2" font-size="34" font-weight="650" letter-spacing="-0.9">4,016</text>
 <text x="238" y="93" fill="#c6cde0" font-size="15" font-weight="400" letter-spacing="0">Total commits</text>
@@ -15,19 +15,19 @@
 <text x="672" y="70" fill="#fff8f2" font-size="34" font-weight="650" letter-spacing="-0.9">30/30</text>
 <text x="672" y="93" fill="#c6cde0" font-size="15" font-weight="400" letter-spacing="0">Days with commits</text>
 <path d="M431 23V96" stroke="#383954"/>
-<rect x="26.00" y="118" rx="2" width="345.37" height="8" fill="#ffac80"/>
+<rect x="26.00" y="118" rx="2" width="394.02" height="8" fill="#ffac80"/>
 <circle cx="31" cy="149" r="4.5" fill="#ffac80"/>
-<text x="43" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">Rust<tspan dx="6" fill="#b7c1da">42.1%</tspan></text>
-<rect x="373.37" y="118" rx="2" width="220.49" height="8" fill="#79b9ff"/>
+<text x="43" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">Rust<tspan dx="6" fill="#b7c1da">48.1%</tspan></text>
+<rect x="422.02" y="118" rx="2" width="253.85" height="8" fill="#79b9ff"/>
 <circle cx="192" cy="149" r="4.5" fill="#79b9ff"/>
-<text x="204" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">TypeScript<tspan dx="6" fill="#b7c1da">26.9%</tspan></text>
-<rect x="595.85" y="118" rx="2" width="125.12" height="8" fill="#bb9aff"/>
+<text x="204" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">TypeScript<tspan dx="6" fill="#b7c1da">31.0%</tspan></text>
+<rect x="677.87" y="118" rx="2" width="97.92" height="8" fill="#bb9aff"/>
 <circle cx="400" cy="149" r="4.5" fill="#bb9aff"/>
-<text x="412" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">JavaScript<tspan dx="6" fill="#b7c1da">15.3%</tspan></text>
-<rect x="722.97" y="118" rx="2" width="85.06" height="8" fill="#ffda78"/>
+<text x="412" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">C#<tspan dx="6" fill="#b7c1da">11.9%</tspan></text>
+<rect x="777.79" y="118" rx="2" width="26.68" height="8" fill="#ffda78"/>
 <circle cx="557" cy="149" r="4.5" fill="#ffda78"/>
-<text x="569" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">C#<tspan dx="6" fill="#b7c1da">10.4%</tspan></text>
-<rect x="810.03" y="118" rx="2" width="43.97" height="8" fill="#7e8aa7"/>
+<text x="569" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">JavaScript<tspan dx="6" fill="#b7c1da">3.3%</tspan></text>
+<rect x="806.47" y="118" rx="2" width="47.53" height="8" fill="#7e8aa7"/>
 <circle cx="742" cy="149" r="4.5" fill="#7e8aa7"/>
-<text x="754" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">Other<tspan dx="6" fill="#b7c1da">5.4%</tspan></text>
+<text x="754" y="154" fill="#f1f4ff" font-size="15" font-weight="500" letter-spacing="0">Other<tspan dx="6" fill="#b7c1da">5.8%</tspan></text>
 </svg>
