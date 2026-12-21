@@ -14,7 +14,7 @@ OWNER = "LeGustaVinho"
 EXCLUDED = {OWNER.casefold(), "voronoi"}  # Profile and repackaged SharpVoronoiLib
 LOCAL = timezone(timedelta(hours=-3))
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-DAYS = 365
+DAYS = 30
 
 
 def api(path):
@@ -71,10 +71,12 @@ def render(projects, commits, counts, today, mobile=False):
         (f"{total:,}", "Lines of code"),
         (f"{len(commits):,}", "Total commits"),
         (f"{len(recent) / DAYS:.2f}", "Commits per day"),
-        (str(len(set(recent))), "Active days"),
+        (f"{len(set(recent))}/{DAYS}", "Days with commits"),
     ]
-    summary = f"{projects} public projects through {today}: " + ", ".join(
-        f"{value} {label.lower()}" for value, label in stats
+    summary = (
+        f"{projects} public projects through {today}: {total:,} lines of code, "
+        f"{len(commits):,} total commits. Last {DAYS} days: {len(recent):,} commits "
+        f"on {len(set(recent))} distinct days, averaging {len(recent) / DAYS:.2f} per day."
     )
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" role="img" width="{width}" height="{height}" '
