@@ -2,7 +2,7 @@
 
 I’ve spent **15+ years shipping Unity games**, focusing on mobile performance and gameplay systems.
 
-`Unity` `C#` `.NET` `Rust` `TypeScript` `Python`
+`Unity` `C#` `.NET` `Rust` `TypeScript` `Python` <a href="https://www.linkedin.com/in/legustavinho/"><picture><source media="(max-width: 940px)" srcset="assets/linkedin-mobile.svg"><img align="right" src="assets/linkedin.svg" width="232" alt="Connect on LinkedIn"></picture></a><br clear="both">
 
 <picture>
   <source media="(max-width: 680px)" srcset="assets/activity-mobile.svg">
@@ -28,4 +28,4 @@ I’ve spent **15+ years shipping Unity games**, focusing on mobile performance 
 
 ---
 
-Brazil · [LinkedIn](https://www.linkedin.com/in/legustavinho/) · [All repositories](https://github.com/LeGustaVinho?tab=repositories)
+Brazil · [All repositories](https://github.com/LeGustaVinho?tab=repositories)
