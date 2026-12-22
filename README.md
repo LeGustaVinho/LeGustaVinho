@@ -11,7 +11,7 @@ I’ve spent **15+ years shipping Unity games**, focusing on mobile performance 
 
 ## <img src="assets/tools.svg" width="22" height="22" alt=""> Unity & developer tools
 
-- **[Legendary Tools](https://github.com/LeGustaVinho/legendary-tools-common)** — Reusable Unity systems for state machines, async loading, and editor tools.
+- **[Legendary Tools](https://github.com/LeGustaVinho/legendary-tools-common)** — A modular C# toolkit for Unity covering game architecture, deterministic simulation and replay, gameplay systems, asset management, UI navigation, audio, and editor automation.
 - **[Unity UI Studio](https://github.com/LeGustaVinho/unity-ui-studio)** — A visual editor that turns UI prototypes into playable Unity scenes and prefabs.
 - **[Nodex](https://github.com/LeGustaVinho/nodex)** — Interactive graphs that show how code runs across functions and branches.
 - **[R#](https://github.com/LeGustaVinho/rust-sharp)** — A language that pairs C# syntax with Rust’s ownership model.
