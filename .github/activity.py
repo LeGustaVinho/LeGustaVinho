@@ -132,8 +132,10 @@ def languages(root):
     return Counter({lang["Name"]: lang["Code"] for lang in json.loads(output) if lang["Code"]})
 
 
-def render(projects, commits, counts, today, mobile=False):
-    width, height, pad = (350, 348, 18) if mobile else (880, 180, 26)
+def render(projects, commits, counts, updated_at, mobile=False):
+    width, height, pad = (350, 348, 18) if mobile else (880, 190, 26)
+    today = updated_at.date()
+    timestamp = f"Updated {updated_at:%b %d, %Y} · {updated_at:%H:%M} BRT"
     total = sum(counts.values())
     recent = [day for day in commits.values() if 0 <= (today - day).days < DAYS]
     stats = [
@@ -145,7 +147,8 @@ def render(projects, commits, counts, today, mobile=False):
     summary = (
         f"{projects} public and private projects through {today}: {total:,} lines of code, "
         f"{len(commits):,} total commits. Last {DAYS} days: {len(recent):,} commits "
-        f"on {len(set(recent))} distinct days, averaging {len(recent) / DAYS:.2f} per day."
+        f"on {len(set(recent))} distinct days, averaging {len(recent) / DAYS:.2f} per day. "
+        f"{timestamp}."
     )
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" role="img" width="{width}" height="{height}" '
@@ -196,7 +199,9 @@ def render(projects, commits, counts, today, mobile=False):
         legend = f'{escape(language)}<tspan dx="6" fill="#b7c1da">{fraction:.1%}</tspan>'
         text(x + 17, y, legend, 13 if mobile else 15, "#f1f4ff", 500)
     if mobile:
-        text(pad, 329, f"{today:%b %d, %Y}  ·  Languages by lines of code", 12, "#acb6d1")
+        text(pad, 329, "Lines by language", 11, "#939cb9")
+    svg.append(f'<text x="{width - pad}" y="{329 if mobile else 177}" text-anchor="end" '
+               f'font-size="{11 if mobile else 10.5}" fill="#939cb9">{timestamp}</text>')
     svg.append("</svg>")
     document = "\n".join(svg) + "\n"
     ElementTree.fromstring(document)
@@ -205,7 +210,6 @@ def render(projects, commits, counts, today, mobile=False):
 
 def main():
     private_config = os.environ.pop("PROFILE_PRIVATE_SOURCES", "")
-    today = datetime.now(LOCAL).date()
     names = sorted(
         repo["name"] for repo in api(f"users/{OWNER}/repos?type=owner&per_page=100")
         if repo["visibility"] == "public" and not repo["fork"] and repo["size"]
@@ -225,8 +229,9 @@ def main():
             raise SystemExit("Could not complete the private scan. Previous cards retained.") from None
     if not commits or not counts:
         raise RuntimeError("Empty activity data. Keeping the previous cards.")
+    updated_at = datetime.now(LOCAL)
     for mobile in (False, True):
-        document = render(len(names) + private_count, commits, counts, today, mobile)
+        document = render(len(names) + private_count, commits, counts, updated_at, mobile)
         path = ASSETS / ("activity-mobile.svg" if mobile else "activity.svg")
         path.write_text(document, encoding="utf-8", newline="\n")
     print(ElementTree.fromstring(document)[0].text)
