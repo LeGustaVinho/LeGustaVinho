@@ -17,7 +17,7 @@ OWNER = "LeGustaVinho"
 EXCLUDED = {OWNER.casefold(), "voronoi"}  # Profile and repackaged SharpVoronoiLib
 LOCAL = timezone(timedelta(hours=-3))
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-DAYS = 30
+DAYS = 90
 EXTENSIONS = "cs,rs,py,js,ts,tsx,jsx,kt,mjs,sql,css,scss,ps1,java,swift,cpp,h,hpp,sh,go,fs,bat,cmd,html,xaml"
 EXCLUDE_DIRS = ".git,Plugins,Builds,fixtures,ModularGameUIKit,bindings,generated,vendor,docs,third_party"
 SKIP_CHECKOUT = EXCLUDE_DIRS + ",node_modules,plugins,.obsidian,bin,obj,dist,.venv,site-packages,target"
